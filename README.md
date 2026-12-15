@@ -1,10 +1,10 @@
 # Aleks CP
 
-Senior Platform, DevOps & SRE Engineer. I build and operate production infrastructure on AWS and GCP.
+Senior Software, Infrastructure & AI Engineer. Building backend systems, production infrastructure, and AI-driven workflows.
 
-## Core stack
-Kubernetes · Terraform/OpenTofu · AWS · GCP · Linux · Docker · CI/CD · Observability
+## Focus
+Distributed Systems · Agentic Workflows · Kubernetes · Terraform/OpenTofu · Linux · Cloud & Bare Metal · CI/CD · Observability
 
 ## Links
 - [LinkedIn](https://www.linkedin.com/in/alekscp)
-- [alekscp.com](https://alekscp.com)
+- https://alekscp.com
