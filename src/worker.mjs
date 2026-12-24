@@ -1,3 +1,5 @@
+import { SITEMAP_XML } from "./sitemap.generated.mjs";
+
 const AI_CRAWLER_PATTERNS = [
   /GPTBot/i,
   /OAI-SearchBot/i,
@@ -51,6 +53,30 @@ export default {
         path: url.pathname,
         userAgent,
       }));
+    }
+
+    if (url.pathname === "/sitemap.xml") {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return withSecurityHeaders(
+          new Response("Method Not Allowed", {
+            status: 405,
+            headers: { Allow: "GET, HEAD" },
+          }),
+          url.pathname,
+        );
+      }
+
+      const sitemapResponse = new Response(
+        request.method === "HEAD" ? null : SITEMAP_XML,
+        {
+          status: 200,
+          headers: {
+            "Content-Type": "application/xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600",
+          },
+        },
+      );
+      return withSecurityHeaders(sitemapResponse, url.pathname);
     }
 
     const response = await env.ASSETS.fetch(request);

@@ -6,7 +6,9 @@
 .env.*
 .dev.vars
 .wrangler
+.worktrees
 node_modules
 CNAME
 wrangler.toml
+scripts
 src

@@ -4,4 +4,6 @@
 !.env.example
 .dev.vars
 .wrangler/
+.worktrees/
 node_modules/
+src/sitemap.generated.mjs

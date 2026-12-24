@@ -12,7 +12,7 @@ This is a single-page static website consisting of:
 - No frontend build process, dependencies, or frameworks
 - No testing framework
 - Service website for Aleks CP, focused on AI agent infrastructure consulting and self-hosted Hermes deployments
-- AI-readable files: `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`
+- AI-readable and discovery files: `robots.txt`, `llms.txt`, `llms-full.txt`, and `/sitemap.xml` (dynamically generated at build time by `scripts/generate-sitemap.mjs` and served by `src/worker.mjs`)
 
 ## Build/Lint/Test Commands
 
@@ -199,8 +199,8 @@ Light "paper and ink" system, loosely inspired by technical/blueprint editorial 
 # Check status
 git status
 
-# Stage changes, including AI-readable files and offer pages when updated
-git add index.html services/hermes-agent-deployment/index.html robots.txt sitemap.xml llms.txt llms-full.txt
+# Stage changes, including AI-readable files and pages when updated (sitemap.xml is generated dynamically on build)
+git add index.html services/hermes-agent-deployment/index.html robots.txt llms.txt llms-full.txt
 
 # Commit with descriptive message
 git commit -m "update: refine AI services homepage"
