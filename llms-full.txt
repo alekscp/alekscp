@@ -75,20 +75,11 @@ Targeting roles: Platform Engineer, DevOps Engineer, SRE, and forward-deployed e
 Full page: https://alekscp.com/hermes/
 Markdown: https://alekscp.com/hermes/index.md
 
-Operational retrospective from running two independent, self-hosted Hermes Agent gateways (migrated from 0.22.x through 1.0.x to v1.1.0) behind Tailscale Serve private HTTPS (March 31 – December 23, 2026).
+Aleks runs two Hermes Agent gateways on one Linux server with Docker Compose. Tailscale Serve provides private dashboard access. Each gateway has its own SQLite database, credentials, workspace and Hindsight memory bank.
 
-Verified primary gateway SQLite telemetry through 2026-12-23 23:59:59 UTC (agent-backed sessions only; excludes `no_agent` subprocess runs and the second gateway's separate 1,616-session database):
-- 262 active UTC days across nine months
-- 19,434 recorded sessions: 18,800 scheduled (`cron`, 96.7%), 477 Telegram, 71 CLI/oneshot/local/TUI, 54 Discord, 32 subagent
-- 66,298 recorded tool calls across 13 enabled recurring jobs (4 with `no_agent: true`) and live chat
-- 2 isolated Hermes v1.1.0 gateways (second gateway added April 5, 2026) with dedicated `HERMES_HOME`, SQLite state, credentials, and Hindsight memory banks
+From March 31 through December 23, 2026 (UTC), the primary gateway recorded 19,434 sessions (18,800 scheduled) and 66,298 tool calls over 262 active days. The second gateway logged 1,616 sessions separately.
 
-Key engineering topics covered:
-- Deterministic Python vs. LLM execution: moving high-frequency polling out of LLM cron sessions into `no_agent` Python scripts cut monthly agent cron sessions from 15,692 in May 2026 to an average of 95/month across July–November.
-- Stateful upgrades and rollback (`0.22.x` -> `1.0.x` -> `1.1.0`): local `./ops/release` CLI (`plan`, `validate`, `checkpoint --approved`, `verify`, `record --approved`, `history`) creating consistent cross-artifact recovery points across stopped `state.db`, workspace files, and tagged rollback images.
-- Sidecar observability privacy: keeping `HERMES_LANGFUSE_CAPTURE=metadata` on both gateways and setting `HINDSIGHT_API_OTEL_TRACES_ENABLED=false` after auditing self-hosted Langfuse and discovering Hindsight's native OTLP exporter bypassing Hermes's metadata-only boundary.
-- Multi-user cookie collisions and fail-closed auth: SHA-256-guarded Dockerfile patches for `hermes_cli/webapp_sign_in.py` (both containers mount `/opt/data` behind one hostname) and `docker/stage2-hook.sh` (skipping plaintext `API_SERVER_KEY` seeding when `API_SERVER_ENABLED=false`), plus `start_gateway.py` requiring fresh 1Password credentials (`use_cache=False`) at startup.
-- Retrospective lessons and concrete upstream suggestions for containerized gateways.
+The article covers a login cookie collision, 1Password startup checks, a Hindsight exporter sending query text to Langfuse, and how Aleks keeps the database, workspace and container image together for rollback.
 
 ## Services
 

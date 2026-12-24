@@ -6,7 +6,7 @@
   <title>Nine Months of Operating Hermes Agent | Aleks CP</title>
   <meta
     name="description"
-    content="Operational retrospective from nine months running two self-hosted Hermes Agent gateways: 262 active days, 19,434 agent sessions, cutting monthly agent cron runs from 15,692 to ~95, stateful upgrades, trace privacy, and Docker cookie collisions."
+    content="How I run two Hermes Agent gateways on one Linux server with Docker Compose, Tailscale, Hindsight, Langfuse and 1Password."
   />
   <meta name="author" content="Aleks CP" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -20,7 +20,7 @@
   <meta property="og:title" content="Nine Months of Operating Hermes Agent | Aleks CP" />
   <meta
     property="og:description"
-    content="Notes from 262 active days running two self-hosted Hermes Agent gateways across 19,434 sessions (96.7% scheduled) and 66,298 tool calls."
+    content="How I run two Hermes Agent gateways on one Linux server with Docker Compose, Tailscale, Hindsight, Langfuse and 1Password."
   />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://alekscp.com/hermes/" />
@@ -28,7 +28,7 @@
   <meta name="twitter:title" content="Nine Months of Operating Hermes Agent | Aleks CP" />
   <meta
     name="twitter:description"
-    content="Stateful upgrades, sidecar OTel leaks, Docker cookie collisions, and deterministic cron pipelines on self-hosted Hermes Agent."
+    content="How I run two Hermes Agent gateways on one Linux server with Docker Compose, Tailscale, Hindsight, Langfuse and 1Password."
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,7 +46,7 @@
         "@type": "TechArticle",
         "@id": "https://alekscp.com/hermes/#article",
         "headline": "Nine Months of Operating Hermes Agent",
-        "description": "Operational retrospective from running two independent self-hosted Hermes Agent gateways with Hindsight memory, metadata-only Langfuse observability, 1Password startup auth, and cold-checkpoint release tooling.",
+        "description": "How I run two Hermes Agent gateways on one Linux server with Docker Compose, Tailscale, Hindsight, Langfuse and 1Password.",
         "datePublished": "2026-12-23",
         "dateModified": "2026-12-24",
         "url": "https://alekscp.com/hermes/",
@@ -126,8 +126,8 @@
 
     /* Shared mono label style */
     .topbar, .kicker, .sec-label, .toc, .meta dt, .panel-title,
-    .problem-num, .p-cell h4, .step-tag, .arch-tag, .tl-date,
-    .data-table th, footer {
+    .arch-tag,
+    footer {
       font-family: var(--mono);
       font-weight: 500;
       letter-spacing: 0.09em;
@@ -245,7 +245,7 @@
     .muted { color: var(--muted); }
 
     /* Shared bordered containers */
-    .panel, .problem, .mini-card, .note-item {
+    .panel {
       min-width: 0;
       background: var(--card);
       border: 1px solid var(--line-strong);
@@ -268,156 +268,7 @@
     .panel-title code { padding: 0; background: none; border: 0; font-size: inherit; }
     .panel-note { margin: 0; font-size: 0.8rem; color: var(--subtle); }
 
-    /* Diagram 1: Proportional session split + exact table (responsive, zero scroll) */
-    .stack-bar {
-      display: flex;
-      width: 100%;
-      height: 1.4rem;
-      overflow: hidden;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--line);
-    }
-    .stack-seg { height: 100%; }
-    .stack-sched { width: 96.74%; background: var(--accent); }
-    .stack-chat { width: 2.73%; background: var(--amber); }
-    .stack-other { width: 0.53%; background: var(--subtle); }
-    .stack-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem 1.25rem;
-      margin: 0.6rem 0 1rem;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-    .legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
-    .swatch { width: 0.65rem; height: 0.65rem; border-radius: 2px; flex: none; }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      font-variant-numeric: tabular-nums;
-    }
-    .data-table th, .data-table td {
-      padding: 0.5rem 0.4rem;
-      border-top: 1px dotted var(--line-strong);
-      text-align: left;
-      vertical-align: baseline;
-    }
-    .data-table thead th {
-      border-top: 1px solid var(--line-strong);
-      font-size: 0.64rem;
-      color: var(--subtle);
-    }
-    .data-table th.num, .data-table td.num {
-      text-align: right;
-      font-family: var(--mono);
-      white-space: nowrap;
-    }
-    .data-table td.note-col { color: var(--muted); font-size: 0.84rem; }
-    .data-table tfoot td {
-      border-top: 1px solid var(--fg);
-      font-weight: 600;
-    }
-
-    /* Split monthly cron chart: before cutover vs steady-state zoom */
-    .cron-split {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-    .cron-group {
-      min-width: 0;
-      padding: 0.95rem 1.05rem;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-    }
-    .cron-group-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.25rem 0.75rem;
-      margin-bottom: 0.8rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px dotted var(--line-strong);
-    }
-    .cron-group-title {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--fg);
-    }
-    .cron-group-scale {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--subtle);
-    }
-    .bar-rows { display: grid; gap: 0.5rem; }
-    .bar-row {
-      display: grid;
-      grid-template-columns: 4.5rem 1fr 3.8rem;
-      align-items: center;
-      gap: 0.65rem;
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      font-variant-numeric: tabular-nums;
-    }
-    .bar-row-label { color: var(--muted); }
-    .bar-track {
-      height: 0.78rem;
-      background: var(--surface);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-    .bar-fill { height: 100%; background: var(--accent); border-radius: 2px; }
-    .bar-fill.peak { background: var(--amber); }
-    .bar-row-val { text-align: right; color: var(--fg); }
-    .cron-summary {
-      margin: 0.75rem 0 0;
-      padding-top: 0.6rem;
-      border-top: 1px dotted var(--line-strong);
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    /* Diagram 2: Timeline (horizontal desktop, vertical mobile) */
-    .timeline {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 0.9rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .tl-item {
-      position: relative;
-      padding-top: 1.15rem;
-      border-top: 2px solid var(--line-strong);
-    }
-    .tl-item::before {
-      content: "";
-      position: absolute;
-      top: -0.4rem;
-      left: 0;
-      width: 0.65rem;
-      height: 0.65rem;
-      border-radius: 50%;
-      background: var(--card);
-      border: 2px solid var(--accent);
-    }
-    .tl-item.current { border-top-color: var(--accent); }
-    .tl-item.current::before { background: var(--accent); }
-    .tl-date { display: block; font-size: 0.68rem; color: var(--accent); }
-    .tl-title { margin: 0.25rem 0 0.2rem; font-size: 0.88rem; font-weight: 600; line-height: 1.3; }
-    .tl-desc { margin: 0; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
-
-    /* Diagram 3: Responsive architecture topology (stacks cleanly on mobile) */
+    /* Gateway architecture */
     .arch { display: grid; gap: 0.75rem; }
     .arch-tier {
       min-width: 0;
@@ -496,75 +347,6 @@
       color: var(--fg);
     }
 
-    /* Diagram 4: Deterministic vs LLM pipeline (horizontal desktop, vertical mobile) */
-    .pipeline {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .pipe-step {
-      padding: 0.9rem 1rem;
-      background: var(--bg);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
-    }
-    .pipe-step.llm {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-    .step-tag { display: block; font-size: 0.62rem; color: var(--subtle); margin-bottom: 0.3rem; }
-    .pipe-step.llm .step-tag { color: var(--accent); }
-    .pipe-step h4 { margin: 0 0 0.25rem; font-size: 0.92rem; font-weight: 600; }
-    .pipe-step p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
-
-    /* Problem cards */
-    .problem-stack { display: grid; gap: 1.2rem; margin-top: 1.4rem; }
-    .problem { padding: 1.35rem 1.5rem; }
-    .problem-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 1rem;
-      margin-bottom: 0.9rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px dotted var(--line-strong);
-    }
-    .problem-top h3 { margin: 0; }
-    .problem-num {
-      padding: 0.15rem 0.5rem;
-      border: 1px solid currentColor;
-      border-radius: var(--radius);
-      color: var(--accent);
-      font-size: 0.64rem;
-      white-space: nowrap;
-    }
-    .problem-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.65rem; }
-    .p-cell { min-width: 0; }
-    .p-cell h4 { margin: 0 0 0.3rem; font-size: 0.65rem; color: var(--subtle); }
-    .p-cell p { margin: 0; font-size: 0.93rem; color: var(--muted); line-height: 1.58; }
-    .p-cell p strong { color: var(--fg); font-weight: 600; }
-
-    /* Code blocks (intentionally horizontally scrollable) */
-    pre {
-      max-width: 100%;
-      margin: 1.1rem 0 0;
-      padding: 0.95rem 1.1rem;
-      overflow-x: auto;
-      background: var(--code-bg);
-      color: var(--code-fg);
-      border-radius: var(--radius);
-      font-family: var(--mono);
-      font-size: 0.79rem;
-      line-height: 1.62;
-      tab-size: 2;
-    }
-    .cm { color: var(--code-muted); }
-    .ck { color: #b7d3a8; }
-    .cv { color: #e9c993; }
     code {
       padding: 0.05rem 0.28rem;
       background: var(--surface);
@@ -575,48 +357,6 @@
       color: var(--fg);
       overflow-wrap: anywhere;
     }
-    pre code { padding: 0; background: transparent; border: 0; color: inherit; font-size: inherit; overflow-wrap: normal; }
-
-    /* Two-column cards & numbered lists */
-    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-    .mini-card { padding: 1.15rem 1.3rem; }
-    .mini-card p, .mini-card li { font-size: 0.92rem; color: var(--muted); line-height: 1.58; }
-    .mini-card ul { display: grid; gap: 0.35rem; margin: 0.65rem 0 0; padding-left: 1.1rem; }
-    .mini-card li::marker { color: var(--accent); }
-
-    .note-list { display: grid; gap: 0.8rem; margin-top: 1.25rem; }
-    .note-item {
-      display: grid;
-      grid-template-columns: 2.1rem minmax(0, 1fr);
-      gap: 0.9rem;
-      align-items: start;
-      padding: 1rem 1.2rem;
-    }
-    .note-item > div { min-width: 0; }
-    .n-idx {
-      display: grid;
-      place-items: center;
-      width: 2rem;
-      height: 2rem;
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      color: var(--accent);
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      font-weight: 500;
-    }
-    .note-item p { margin: 0.2rem 0 0; font-size: 0.92rem; color: var(--muted); }
-
-    .callout {
-      margin-top: 1.1rem;
-      padding: 0.9rem 1.15rem;
-      background: var(--accent-soft);
-      border-left: 2px solid var(--accent);
-      border-radius: 0 var(--radius) var(--radius) 0;
-      font-size: 0.92rem;
-    }
-    .callout strong { font-weight: 600; }
-
     .closing-note {
       margin-top: 1.75rem;
       padding-top: 1.25rem;
@@ -645,9 +385,7 @@
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .kpi:nth-child(3) { border-left: 0; }
       .kpi:nth-child(n + 3) { border-top: 1px solid var(--line); }
-      .problem-grid, .two-col, .arch-split, .cron-split { grid-template-columns: 1fr; }
-      .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arch-split { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 760px) {
@@ -659,35 +397,14 @@
       section { padding: 2.15rem 0; }
       .meta { grid-template-columns: 1fr; }
       .meta div + div { padding-left: 0; border-left: 0; border-top: 1px dotted var(--line-strong); }
-      .panel, .problem { padding: 1.05rem; }
+      .panel { padding: 1.05rem; }
       .kpi-val { font-size: 1.3rem; }
-      .pipeline { grid-template-columns: 1fr; }
-      .timeline {
-        grid-template-columns: 1fr;
-        gap: 0;
-        border-left: 2px solid var(--line-strong);
-        padding-left: 1.15rem;
-        margin-left: 0.3rem;
-      }
-      .tl-item {
-        border-top: 0;
-        padding: 0 0 1.05rem;
-      }
-      .tl-item:last-child { padding-bottom: 0; }
-      .tl-item::before {
-        top: 0.25rem;
-        left: -1.55rem;
-      }
-      .data-table td.note-col, .data-table th.note-col { display: none; }
     }
 
     @media (max-width: 400px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .kpi + .kpi { border-left: 0; border-top: 1px solid var(--line); }
-      .bar-row { grid-template-columns: 4.1rem 1fr 3.6rem; gap: 0.5rem; font-size: 0.72rem; }
-      .data-table { font-size: 0.82rem; }
-      .panel, .problem, .mini-card, .note-item { padding: 0.9rem; }
-      .note-item { grid-template-columns: 1.85rem minmax(0, 1fr); gap: 0.65rem; }
+      .kpi { padding: 0.8rem; }
+      .kpi-val { font-size: 1.15rem; }
+      .panel { padding: 0.9rem; }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -712,572 +429,93 @@
 
     <main>
       <header class="hero">
-        <p class="kicker">Field report · Self-hosted AI infrastructure</p>
+        <p class="kicker">Field report · Self-hosting</p>
         <h1>Nine Months of Operating Hermes Agent</h1>
         <div class="intro">
-          <p>I started running Hermes Agent on my own Linux server on March 31, 2026, and deployed a second isolated instance for another user five days later.</p>
-          <p>By May, my primary gateway was generating 15,692 scheduled agent sessions a month. After moving high-frequency polling and deduplication into Python, that settled to an average of 95 per month across July–November.</p>
-          <p>Nine months, 19,434 recorded sessions, and 66,298 tool calls later, here is what I learned about stateful upgrades, trace privacy, and multi-user operations.</p>
+        <p>I started running Hermes Agent on a Linux server on March 31. Five days later I added a second gateway for another user. Each gateway had its own database, credentials and workspace.</p>
+        <p>Then I noticed that signing in to one dashboard signed me out of the other. Each container mounted a different volume at <code>/opt/data</code>. Hermes used that path to name the login cookie.</p>
         </div>
-
         <dl class="meta">
           <div><dt>Window</dt><dd>Mar 31 – Dec 23, 2026 (UTC)</dd></div>
           <div><dt>Runtime</dt><dd>Hermes v1.1.0 · Docker · Tailscale</dd></div>
           <div><dt>Published</dt><dd><time datetime="2026-12-23">Dec 23, 2026</time></dd></div>
         </dl>
-
-        <div class="kpi-grid" role="group" aria-label="Primary gateway telemetry summary">
-          <div class="kpi">
-            <div class="kpi-val">262</div>
-            <div class="kpi-label">Active days</div>
-            <div class="kpi-sub">Primary gateway across nine months</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-val">19,434</div>
-            <div class="kpi-label">Recorded sessions</div>
-            <div class="kpi-sub">18,800 scheduled · 531 chat · 71 CLI/other · 32 subagent</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-val">66,298</div>
-            <div class="kpi-label">Recorded tool calls</div>
-            <div class="kpi-sub">13 enabled recurring jobs plus live chat</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-val">2</div>
-            <div class="kpi-label">Isolated gateways</div>
-            <div class="kpi-sub">Both on v1.1.0; separate state &amp; memory banks</div>
-          </div>
+        <div class="kpi-grid" id="sec-telemetry" role="group" aria-label="Primary gateway, March 31 to December 23, 2026">
+          <div class="kpi"><div class="kpi-val">262</div><div class="kpi-label">Active days</div></div>
+          <div class="kpi"><div class="kpi-val">19,434</div><div class="kpi-label">Sessions</div></div>
+          <div class="kpi"><div class="kpi-val">96.7%</div><div class="kpi-label">Scheduled</div></div>
+          <div class="kpi"><div class="kpi-val">66,298</div><div class="kpi-label">Tool calls</div></div>
         </div>
-        <p class="kpi-footnote">
-          Source: primary gateway <code>state.db</code> through 2026-12-23 23:59:59 UTC (agent-backed sessions only; <code>no_agent</code> subprocess jobs skip the session store). The second gateway keeps a separate database (1,616 sessions, 256 active days).
-        </p>
-
+        <p class="kpi-footnote">The primary gateway’s <code>state.db</code> recorded 18,800 scheduled sessions, 531 chats, 32 subagent sessions and 71 other sessions. Script-only jobs are excluded. The second gateway logged 1,616 sessions separately.</p>
         <nav class="toc" aria-label="Contents">
-          <a href="#sec-telemetry"><span>01</span>Telemetry</a>
-          <a href="#sec-deterministic"><span>02</span>Python vs. LLM</a>
-          <a href="#sec-arch"><span>03</span>Architecture</a>
-          <a href="#sec-problems"><span>04</span>Incidents</a>
-          <a href="#sec-hindsight"><span>05</span>Retrospective</a>
-          <a href="#sec-upstream"><span>06</span>Upstream</a>
+          <a href="#sec-arch"><span>01</span>Setup</a>
+          <a href="#sec-problems"><span>02</span>Access</a>
+          <a href="#sec-hindsight"><span>03</span>Tracing</a>
+          <a href="#sec-recovery"><span>04</span>Recovery</a>
         </nav>
       </header>
 
-      <!-- 1. TELEMETRY -->
-      <section aria-labelledby="sec-telemetry">
-        <p class="sec-label">01 · Telemetry</p>
-        <h2 id="sec-telemetry">Unattended cron dominates the workload</h2>
-        <p>
-          96.7% of recorded sessions on the primary gateway were scheduled runs. At that ratio, day-to-day failures are infrastructure problems: expired credentials, schema changes, silent retries, and memory drift.
-        </p>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3 class="panel-title">Primary gateway session breakdown</h3>
-            <p class="panel-note">SQLite totals through Dec 23, 2026 UTC (n = 19,434)</p>
-          </div>
-          <div class="stack-bar" role="img" aria-label="Proportional bar: 96.7% scheduled sessions, 2.7% interactive chat, 0.5% CLI, subagent, and other">
-            <div class="stack-seg stack-sched"></div>
-            <div class="stack-seg stack-chat"></div>
-            <div class="stack-seg stack-other"></div>
-          </div>
-          <div class="stack-legend">
-            <span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>Scheduled 96.7%</span>
-            <span class="legend-item"><span class="swatch" style="background:var(--amber)"></span>Telegram &amp; Discord 2.7%</span>
-            <span class="legend-item"><span class="swatch" style="background:var(--subtle)"></span>CLI, subagent &amp; other 0.5%</span>
-          </div>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Source</th>
-                <th class="num">Sessions</th>
-                <th class="num">Share</th>
-                <th class="note-col">Role</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Scheduled (<code>cron</code>)</td>
-                <td class="num">18,800</td>
-                <td class="num">96.7%</td>
-                <td class="note-col">Agent-backed recurring jobs (excludes <code>no_agent</code> runs)</td>
-              </tr>
-              <tr>
-                <td>Interactive · Telegram</td>
-                <td class="num">477</td>
-                <td class="num">2.5%</td>
-                <td class="note-col">Primary daily chat interface</td>
-              </tr>
-              <tr>
-                <td>CLI, oneshot, local &amp; TUI</td>
-                <td class="num">71</td>
-                <td class="num">0.4%</td>
-                <td class="note-col">47 CLI · 14 oneshot · 9 local · 1 TUI</td>
-              </tr>
-              <tr>
-                <td>Interactive · Discord</td>
-                <td class="num">54</td>
-                <td class="num">0.3%</td>
-                <td class="note-col">Channel-scoped workflows and testing</td>
-              </tr>
-              <tr>
-                <td>Delegated subagents</td>
-                <td class="num">32</td>
-                <td class="num">0.2%</td>
-                <td class="note-col">Bounded research and multi-step synthesis</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <td>Total</td>
-                <td class="num">19,434</td>
-                <td class="num">100.0%</td>
-                <td class="note-col">66,298 tool calls across 262 active UTC days</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3 class="panel-title">Deployment timeline</h3>
-            <p class="panel-note">March – December 2026</p>
-          </div>
-          <ol class="timeline">
-            <li class="tl-item">
-              <span class="tl-date">Mar 31</span>
-              <div class="tl-title">First gateway</div>
-              <p class="tl-desc">Primary runtime live with Telegram, CLI, and initial cron jobs.</p>
-            </li>
-            <li class="tl-item">
-              <span class="tl-date">Apr – May</span>
-              <div class="tl-title">Second user &amp; cron spike</div>
-              <p class="tl-desc">Second gateway added Apr 5. Agent cron peaked at 15,692 runs in May.</p>
-            </li>
-            <li class="tl-item">
-              <span class="tl-date">Jun – Jul</span>
-              <div class="tl-title">Deterministic cutover</div>
-              <p class="tl-desc">High-frequency polling moved out of LLM sessions; cron dropped to ~100/mo.</p>
-            </li>
-            <li class="tl-item">
-              <span class="tl-date">Aug</span>
-              <div class="tl-title">Hindsight memory</div>
-              <p class="tl-desc">Shared self-hosted memory service with isolated per-user banks.</p>
-            </li>
-            <li class="tl-item">
-              <span class="tl-date">Oct – Nov</span>
-              <div class="tl-title">Observability &amp; backups</div>
-              <p class="tl-desc">Langfuse set to metadata-only; encrypted off-host backups and cache pruning.</p>
-            </li>
-            <li class="tl-item current">
-              <span class="tl-date">Dec</span>
-              <div class="tl-title">v1.0 → v1.1 hardening</div>
-              <p class="tl-desc">Release CLI, native workspace layout, 1Password startup, OTLP &amp; cookie fixes.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- 2. DETERMINISTIC PYTHON VS LLM -->
-      <section aria-labelledby="sec-deterministic">
-        <p class="sec-label">02 · Deterministic Code vs. LLM Execution</p>
-        <h2 id="sec-deterministic">Taking the LLM out of the polling loop</h2>
-        <p>
-          Early on, high-frequency pollers ran as full agent sessions, hitting <strong>15,692 cron sessions in May</strong>. Moving polling, deduplication, and delivery state into plain Python dropped agent cron runs to an average of <strong>95 per month</strong> across July–November (72 in December through the 23rd). Today 4 of 13 enabled jobs use <code>no_agent: true</code> (short-circuiting in <code>cron/scheduler.py</code> before opening <code>state.db</code>) and 7 attach scripts.
-        </p>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3 class="panel-title">Monthly agent-backed cron sessions</h3>
-            <p class="panel-note">March–December 2026 UTC (total = 18,800; two scales so steady-state months stay readable)</p>
-          </div>
-          <div class="cron-split" role="group" aria-label="Monthly agent-backed cron session counts split into pre-cutover and steady-state scales, summing to 18,800">
-            <div class="cron-group">
-              <div class="cron-group-head">
-                <span class="cron-group-title">Before &amp; during cutover (Mar–Jun)</span>
-                <span class="cron-group-scale">Scale: 0–16,000</span>
-              </div>
-              <div class="bar-rows">
-                <div class="bar-row">
-                  <span class="bar-row-label">2026-03</span>
-                  <div class="bar-track"><div class="bar-fill" style="width:0.5%"></div></div>
-                  <span class="bar-row-val">2</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-row-label">2026-04</span>
-                  <div class="bar-track"><div class="bar-fill" style="width:13.1%"></div></div>
-                  <span class="bar-row-val">2,090</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-row-label">2026-05</span>
-                  <div class="bar-track"><div class="bar-fill peak" style="width:98.1%"></div></div>
-                  <span class="bar-row-val">15,692</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-row-label">2026-06</span>
-                  <div class="bar-track"><div class="bar-fill" style="width:2.9%"></div></div>
-                  <span class="bar-row-val">468</span>
-                </div>
-              </div>
-              <p class="cron-summary">May peak of 15,692 sessions before moving high-frequency pollers to Python (Mar 31 partial).</p>
-            </div>
-
-            <div class="cron-group">
-              <div class="cron-group-head">
-                <span class="cron-group-title">After Python cutover (Jul–Dec)</span>
-                <span class="cron-group-scale">Scale: 0–150</span>
-              </div>
-              <div class="bar-rows">
-                <div class="bar-row">
-                  <span class="bar-row-label">2026-07</span>
-                  <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
-                  <span class="bar-row-val">123</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-row-label">2026-08</span>
-                  <div class="bar-track"><div class="bar-fill" style="width:66.7%"></div></div>
-                  <span class="bar-row-val">100</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-row-label">2026-09</span>
-                  <div class="bar-track"><div class="bar-fill" style="width:57.3%"></div></div>
-                  <span class="bar-row-val">86</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-row-label">2026-10</span>
-                  <div class="bar-track"><div class="bar-fill" style="width:58.7%"></div></div>
-                  <span class="bar-row-val">88</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-row-label">2026-11</span>
-                  <div class="bar-track"><div class="bar-fill" style="width:52.7%"></div></div>
-                  <span class="bar-row-val">79</span>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-row-label">2026-12</span>
-                  <div class="bar-track"><div class="bar-fill" style="width:48%"></div></div>
-                  <span class="bar-row-val">72</span>
-                </div>
-              </div>
-              <p class="cron-summary">Average of 95/month across Jul–Nov (Dec through the 23rd).</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3 class="panel-title">How the automation works</h3>
-            <p class="panel-note">Only new items that require interpretation reach the model</p>
-          </div>
-          <ol class="pipeline">
-            <li class="pipe-step">
-              <span class="step-tag">01 · Python</span>
-              <h4>Poll &amp; fetch</h4>
-              <p>Concurrent API and RSS fetches via <code>no_agent</code> or pre-run scripts.</p>
-            </li>
-            <li class="pipe-step">
-              <span class="step-tag">02 · Python</span>
-              <h4>Filter &amp; deduplicate</h4>
-              <p>URL/content hashing and local state checks skip unchanged items before any prompt is built.</p>
-            </li>
-            <li class="pipe-step llm">
-              <span class="step-tag">03 · LLM</span>
-              <h4>Classify &amp; synthesize</h4>
-              <p>Model inference runs only on new candidates that need judgment or summarization.</p>
-            </li>
-            <li class="pipe-step">
-              <span class="step-tag">04 · Python</span>
-              <h4>Deliver &amp; reconcile</h4>
-              <p>Idempotent notifications and persistent state updates with bounded retries.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- 3. ARCHITECTURE -->
       <section aria-labelledby="sec-arch">
-        <p class="sec-label">03 · System Architecture</p>
-        <h2 id="sec-arch">Two isolated gateways on one private host</h2>
-        <p>
-          Both gateways run in Docker Compose with zero public inbound ports. Chat gateways connect outbound; both WebUI dashboards bind to loopback behind Tailscale Serve HTTPS. Both instances share a single physical host and therefore a common failure domain. For two users, the operational simplicity is worth that trade-off.
-        </p>
-
+        <p class="sec-label">01 · Setup</p>
+        <h2 id="sec-arch">Two gateways on one host</h2>
+        <p>I run Hermes with Docker Compose. The gateways connect out to Telegram and Discord. Both dashboards listen on loopback, and I use Tailscale Serve to reach them over HTTPS. Neither dashboard is public.</p>
         <div class="panel">
           <div class="panel-head">
-            <h3 class="panel-title">Deployment architecture</h3>
-            <p class="panel-note">Loopback dashboards · Tailscale Serve HTTPS · internal Docker bridge</p>
+            <h3 class="panel-title">One Linux host</h3>
+            <p class="panel-note">Docker Compose · Hermes v1.1.0</p>
           </div>
           <div class="arch">
-            <div class="arch-tier">
-              <span class="arch-tag">Clients &amp; channels</span>
-              <p class="arch-title">Telegram · Discord · WebUI</p>
-              <p class="arch-sub">Chat gateways connect outbound to platform APIs; browsers reach WebUI over Tailscale.</p>
-            </div>
-
-            <div class="arch-arrow" aria-hidden="true">↓</div>
-
             <div class="arch-tier boundary">
-              <span class="arch-tag">Private access boundary</span>
-              <p class="arch-title">Tailscale Serve · Tailnet-only HTTPS</p>
-              <p class="arch-sub">Two HTTPS ports on one tailnet hostname proxying to host loopback.</p>
+              <span class="arch-tag">Private dashboards</span>
+              <p class="arch-title">Tailscale Serve</p>
+              <p class="arch-sub">One hostname, two HTTPS ports</p>
             </div>
-
-            <div class="arch-arrow" aria-hidden="true">↓</div>
-
             <div class="arch-split">
               <div class="arch-box">
-                <div class="arch-box-head">
-                  <strong>Instance A · Primary</strong>
-                  <span class="arch-port">v1.1.0</span>
-                </div>
-                <ul>
-                  <li>Dedicated home, SQLite state, and 13 recurring jobs</li>
-                  <li>1Password fail-closed startup auth; API listener disabled</li>
-                </ul>
+                <div class="arch-box-head"><strong>Primary gateway</strong></div>
+                <ul><li>13 scheduled jobs</li><li>Dashboard credentials from 1Password</li><li>API listener disabled</li></ul>
               </div>
-
-              <div class="arch-box secondary">
-                <div class="arch-box-head">
-                  <strong>Instance B · Second User</strong>
-                  <span class="arch-port">v1.1.0</span>
-                </div>
-                <ul>
-                  <li>Added Apr 5, 2026; isolated volume, credentials, and 3 jobs</li>
-                  <li>Separate sign-in cookie suffix and independent recovery scripts</li>
-                </ul>
+              <div class="arch-box">
+                <div class="arch-box-head"><strong>Second gateway</strong></div>
+                <ul><li>3 scheduled jobs</li><li>Separate sign-in cookie</li><li>Independent recovery scripts</li></ul>
               </div>
             </div>
-
-            <div class="arch-arrow" aria-hidden="true">↓ internal Docker bridge</div>
-
+            <div class="arch-arrow" aria-hidden="true">↓ Docker bridge</div>
             <div class="arch-tier memory">
               <span class="arch-tag">Shared memory service</span>
-              <p class="arch-title">Hindsight (self-hosted)</p>
-              <p class="arch-sub">Per-user isolated memory banks with sidecar OTLP trace export disabled.</p>
-            </div>
-
-            <div class="arch-tier">
-              <span class="arch-tag">Supporting services</span>
-              <div class="arch-pills">
-                <span class="arch-pill">Langfuse (metadata only)</span>
-                <span class="arch-pill">1Password CLI</span>
-                <span class="arch-pill">Ollama</span>
-                <span class="arch-pill">Encrypted off-host backups</span>
-                <span class="arch-pill">Git + Docker Compose</span>
-              </div>
+              <p class="arch-title">Hindsight</p>
+              <p class="arch-sub">One memory bank per user</p>
             </div>
           </div>
         </div>
+        <p>Both gateways use the same Hindsight service, each with its own memory bank. I can restore either gateway independently. If the host goes down, both stop.</p>
       </section>
 
-      <!-- 4. THREE HARD PROBLEMS -->
       <section aria-labelledby="sec-problems">
-        <p class="sec-label">04 · Incidents</p>
-        <h2 id="sec-problems">Three operational problems</h2>
-        <p>
-          These issues surfaced after months of upgrades, sidecar tracing, and running two containers behind one hostname.
-        </p>
-
-        <div class="problem-stack">
-          <!-- Problem 1 -->
-          <article class="problem">
-            <div class="problem-top">
-              <h3>1. Stateful upgrades and rollback (0.22.x → 1.0.x → 1.1.0)</h3>
-              <span class="problem-num">Release Engineering</span>
-            </div>
-            <div class="problem-grid">
-              <div class="p-cell">
-                <h4>What happened</h4>
-                <p>
-                  Upgrading from <code>0.22.x</code> through <code>1.0.x</code> to <code>1.1.0</code> merged legacy dual mounts (<code>/opt/data</code> + <code>/workspace</code>) into a single home layout while 13 cron jobs were live. Full backups also bloated until I patched <code>hermes_cli/backup.py</code> to skip rebuildable caches and toolchains.
-                </p>
-              </div>
-              <div class="p-cell">
-                <h4>Why cold checkpoints</h4>
-                <p>
-                  SQLite supports online backups (<code>sqlite3 .backup</code> / <code>VACUUM INTO</code>), so SQLite itself does not need downtime. Stopping writes captures one <strong>consistent cross-artifact recovery point</strong> pairing <code>state.db</code>, workspace files, and the prior image so an older binary never boots against migrated state.
-                </p>
-              </div>
-              <div class="p-cell">
-                <h4>How I fixed it</h4>
-                <p>
-                  Built <code>./ops/release</code> for the primary gateway (with parallel scripts for the second). <code>checkpoint --approved</code> refuses a running container, verifies disk headroom, tags <code>hermes-local:rollback-&lt;id&gt;</code>, archives and diffs with GNU tar, writes <code>SHA256SUMS</code>, and records a local Git tag after post-deploy checks.
-                </p>
-              </div>
-              <div class="p-cell">
-                <h4>Trade-offs</h4>
-                <p>
-                  Cold archiving requires a short planned maintenance pause and keeps deployment operator-driven (<code>docker compose up -d --no-deps</code>). For a two-user host, that pause is an easy trade for predictable rollback.
-                </p>
-              </div>
-            </div>
-            <pre tabindex="0" aria-label="Actual ops/release workflow"><code><span class="cm"># Actual operator release sequence for the primary gateway</span>
-<span class="ck">./ops/release</span> plan hermes
-<span class="ck">./ops/release</span> validate hermes                 <span class="cm"># diff --check, compose config, bash -n</span>
-
-<span class="ck">docker compose</span> -p hermes -f hermes/docker-compose.yml stop hermes
-<span class="ck">./ops/release</span> checkpoint hermes <span class="cv">--approved</span>    <span class="cm"># tags rollback image, tar + diff + SHA256SUMS</span>
-
-<span class="ck">docker compose</span> -p hermes -f hermes/docker-compose.yml up -d --no-deps hermes
-<span class="ck">./ops/release</span> verify hermes 1.1.0             <span class="cm"># checks /api/status, auth, 127.0.0.1:9120 binding</span>
-<span class="ck">./ops/release</span> record hermes <span class="cv">&lt;id&gt; &lt;sha&gt;</span> 1.1.0 <span class="cv">&lt;image_id&gt; --approved</span></code></pre>
-          </article>
-
-          <!-- Problem 2 -->
-          <article class="problem">
-            <div class="problem-top">
-              <h3>2. Sidecar OpenTelemetry bypassing metadata-only tracing</h3>
-              <span class="problem-num">Observability &amp; Privacy</span>
-            </div>
-            <div class="problem-grid">
-              <div class="p-cell">
-                <h4>What happened</h4>
-                <p>
-                  Even after setting <code>HERMES_LANGFUSE_CAPTURE="metadata"</code> on both gateways in October, a December audit of self-hosted Langfuse (PostgreSQL, ClickHouse, Redis, MinIO) found raw memory recall text still landing in traces.
-                </p>
-              </div>
-              <div class="p-cell">
-                <h4>Why it happened</h4>
-                <p>
-                  Hermes respected metadata-only capture, but the shared Hindsight memory container ran its own native OTLP exporter (<code>HINDSIGHT_API_OTEL_TRACES_ENABLED="true"</code>) pointed straight at Langfuse, bypassing Hermes's boundary.
-                </p>
-              </div>
-              <div class="p-cell">
-                <h4>How I fixed it</h4>
-                <p>
-                  Kept <code>HERMES_LANGFUSE_CAPTURE="metadata"</code> on both gateways, set <code>HINDSIGHT_API_OTEL_TRACES_ENABLED="false"</code> in Hindsight's Compose file, and removed its OTLP exporter variables. The post-upgrade checklist now verifies a known memory recall turn in Langfuse to confirm only metadata lands without message content.
-                </p>
-              </div>
-              <div class="p-cell">
-                <h4>Trade-offs</h4>
-                <p>
-                  Debugging prompt or recall regressions requires local inspection instead of browsing payloads in Langfuse, which is worth keeping private conversations out of a secondary analytics store.
-                </p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Problem 3 -->
-          <article class="problem">
-            <div class="problem-top">
-              <h3>3. Docker cookie collisions, plaintext key seeding, and fail-closed vault auth</h3>
-              <span class="problem-num">Security &amp; Multi-User</span>
-            </div>
-            <div class="problem-grid">
-              <div class="p-cell">
-                <h4>What happened</h4>
-                <p>
-                  Signing into one gateway's dashboard over Tailscale Serve signed out the other. Separately, even with <code>API_SERVER_ENABLED="false"</code> on the primary gateway, upstream's container startup hook still seeded a plaintext <code>API_SERVER_KEY</code>.
-                </p>
-              </div>
-              <div class="p-cell">
-                <h4>Why it happened</h4>
-                <p>
-                  <code>hermes_cli/webapp_sign_in.py</code> names each cookie by hashing <code>str(home.absolute())</code>. Both containers mount <code>/opt/data</code>, so both emitted the same cookie name. Since cookies scope by hostname, not port (RFC 6265), ports <code>:8443</code> and <code>:8445</code> overwrote each other.
-                </p>
-              </div>
-              <div class="p-cell">
-                <h4>How I fixed it</h4>
-                <p>
-                  Added two SHA-256-guarded Dockerfile patches instead of maintaining a fork: one prefixes the second gateway's cookie hash, and one gates <code>API_SERVER_KEY</code> seeding in <code>stage2-hook.sh</code>; if upstream changes either file, the build fails loudly until reviewed. On the primary gateway, <code>start_gateway.py</code> fetches fresh 1Password dashboard credentials (<code>use_cache=False</code>) after s6 drops root, drops the bootstrap token, and fails closed if the vault is unreachable.
-                </p>
-              </div>
-              <div class="p-cell">
-                <h4>Trade-offs</h4>
-                <p>
-                  <strong>RFC 6265 caveat:</strong> distinct cookie names stop sign-out loops, not cross-port transmission; browsers still send both cookies to both ports on one hostname. True isolation requires separate hostnames. Fail-closed auth also requires 1Password token access on reboot.
-                </p>
-              </div>
-            </div>
-            <pre tabindex="0" aria-label="Sanitized Dockerfile SHA-256 guarded patches"><code><span class="cm"># Sanitized Dockerfile patches (SHA-256 guard fails builds loudly on upstream drift)</span>
-
-<span class="cm"># 1. Do not seed a plaintext API_SERVER_KEY when the API listener is disabled</span>
-<span class="ck">RUN</span> hook=/opt/hermes/docker/stage2-hook.sh \
- &amp;&amp; echo <span class="cv">"&lt;pinned-sha256&gt;  $hook"</span> | sha256sum -c - \
- &amp;&amp; sed -i '/^elif ! grep .*API_SERVER_KEY=/s/^elif !/elif [ "${API_SERVER_ENABLED:-}" != false ] \&amp;\&amp; !/' "$hook"
-
-<span class="cm"># 2. Namespace the second gateway's cookie suffix (both containers mount /opt/data)</span>
-<span class="ck">RUN</span> file=/opt/hermes/hermes_cli/webapp_sign_in.py \
- &amp;&amp; echo <span class="cv">"&lt;pinned-sha256&gt;  $file"</span> | sha256sum -c - \
- &amp;&amp; sed -i 's/sha256(str(home.absolute()).encode())/sha256(b"instance-b:" + str(home.absolute()).encode())/' "$file"</code></pre>
-          </article>
-        </div>
+        <p class="sec-label">02 · Access</p>
+        <h2 id="sec-problems">One login kept replacing the other</h2>
+        <p>Tailscale served the dashboards on ports <code>:8443</code> and <code>:8445</code> of the same hostname. Browsers ignore the port when matching cookies. With identical names and paths, the second login overwrote the first.</p>
+        <p>I patched <code>hermes_cli/webapp_sign_in.py</code> to add a prefix before hashing the second gateway’s home path. That stopped the sign-outs. The browser still sends both cookies to both ports, so I’d use separate hostnames next time.</p>
+        <p>On the primary gateway, I also patched <code>stage2-hook.sh</code> to skip writing a plaintext API key when the API is disabled. I pin the checksum of each file in the Docker build. If either changes upstream, the build stops for review.</p>
+        <p>At startup, the primary gateway fetches fresh dashboard credentials from 1Password and discards the bootstrap token. If it can’t reach the vault after a reboot, the gateway stays down.</p>
       </section>
 
-      <!-- 5. WHAT I'D DO DIFFERENTLY -->
       <section aria-labelledby="sec-hindsight">
-        <p class="sec-label">05 · Retrospective</p>
-        <h2 id="sec-hindsight">What I'd do differently</h2>
-        <div class="two-col">
-          <div class="mini-card">
-            <h3>Start pollers in Python from day one</h3>
-            <p>
-              High-frequency LLM cron jobs hit 15,692 sessions in May before moving to <code>no_agent</code> scripts. Write fetch-and-dedupe in Python first.
-            </p>
-          </div>
-          <div class="mini-card">
-            <h3>Give each gateway its own hostname</h3>
-            <p>
-              Sharing one hostname across ports caused the cookie collision and leaves both cookies host-scoped. Separate subdomains or Tailscale nodes avoid it.
-            </p>
-          </div>
-          <div class="mini-card">
-            <h3>Audit telemetry at the destination</h3>
-            <p>
-              Metadata-only capture inside Hermes hid Hindsight's raw OTLP exports. Check what actually lands in Langfuse on day one.
-            </p>
-          </div>
-          <div class="mini-card">
-            <h3>Keep one durable state root</h3>
-            <p>
-              Early split <code>/opt/data</code> and <code>/workspace</code> mounts complicated the v1 migration. One root under <code>HERMES_HOME</code> keeps backups clean.
-            </p>
-          </div>
-        </div>
+        <p class="sec-label">03 · Tracing</p>
+        <h2 id="sec-hindsight">How memory queries ended up in Langfuse</h2>
+        <p>In October I set <code>HERMES_LANGFUSE_CAPTURE=metadata</code> on both gateways. In December I opened a trace in Langfuse and could read the full text of a memory lookup.</p>
+        <p>Hindsight had its own OpenTelemetry exporter. It sent traces directly to Langfuse, so the Hermes setting had no effect on them.</p>
+        <p>I set <code>HINDSIGHT_API_OTEL_TRACES_ENABLED=false</code> in Hindsight’s Compose file and removed its exporter settings. I added a memory lookup with a known phrase to my upgrade checklist.</p>
       </section>
 
-      <!-- 6. WHAT I'D IMPROVE UPSTREAM -->
-      <section aria-labelledby="sec-upstream">
-        <p class="sec-label">06 · Upstream Notes</p>
-        <h2 id="sec-upstream">What I'd improve upstream</h2>
-        <p>
-          I'd like to see three changes upstream:
-        </p>
-
-        <div class="note-list">
-          <div class="note-item">
-            <div class="n-idx">01</div>
-            <div>
-              <h3>Explicit cookie namespace for containers</h3>
-              <p>
-                <code>webapp_sign_in.py</code> hashes <code>home.absolute()</code>, which is <code>/opt/data</code> in every container. Supporting an instance ID or salt removes the build patch.
-              </p>
-            </div>
-          </div>
-
-          <div class="note-item">
-            <div class="n-idx">02</div>
-            <div>
-              <h3>Skip <code>API_SERVER_KEY</code> seeding when disabled</h3>
-              <p>
-                <code>docker/stage2-hook.sh</code> seeds a plaintext listener key even with <code>API_SERVER_ENABLED=false</code>. Checking that flag first would match operator intent.
-              </p>
-            </div>
-          </div>
-
-          <div class="note-item">
-            <div class="n-idx">03</div>
-            <div>
-              <h3>Warn when sidecars bypass metadata capture</h3>
-              <p>
-                A startup warning when an external memory plugin exports raw OTLP spans alongside <code>HERMES_LANGFUSE_CAPTURE=metadata</code> would catch unintended leaks early.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <p class="closing-note">
-          Need help deploying, securing, or troubleshooting Hermes Agent on your own infrastructure? See <a href="/services/hermes-agent-deployment/">Hermes consulting</a> or email <a href="mailto:me@alekscp.com">me@alekscp.com</a>.
-        </p>
+      <section aria-labelledby="sec-recovery">
+        <p class="sec-label">04 · Recovery</p>
+        <h2 id="sec-recovery">What I save before an upgrade</h2>
+        <p>Between Hermes 0.22.x and 1.1.0, I moved <code>/opt/data</code> and <code>/workspace</code> into a single home directory. Reverting the container image alone would have left the old version looking at the new layout.</p>
+        <p>SQLite supports live backups. I still stop the gateway briefly so a scheduled job can’t change the workspace while I copy the database.</p>
+        <p>My <code>./ops/release</code> script refuses to checkpoint a running container. It tags the previous image, archives the database and workspace together, then compares the archive with the original files. I keep encrypted backups off the host.</p>
+        <p>After the upgrade I check the dashboard binding and sign in. Then I run the lookup and open Langfuse. I want to see the trace without being able to read the phrase I just sent.</p>
+        <p class="closing-note">Need help with your own setup? <a href="/services/hermes-agent-deployment/">Hermes consulting</a> · <a href="mailto:me@alekscp.com">me@alekscp.com</a></p>
       </section>
     </main>
 

@@ -8,7 +8,7 @@ Core skills: Kubernetes, Terraform/OpenTofu, AWS, GCP, Linux, Docker, CI/CD, obs
 
 ## Case Studies
 
-- [Nine Months of Operating Hermes Agent](https://alekscp.com/hermes/index.md): Operational retrospective from running two independent self-hosted Hermes Agent gateways (now on v1.1.0): 262 active days, 19,434 primary agent sessions (96.7% scheduled), 66,298 tool calls, cutting monthly agent cron runs from 15,692 in May to ~95/month (July–November average) via deterministic `no_agent` Python scripts, cold-checkpoint upgrades, disabling sidecar Hindsight OTLP trace leaks, Docker cookie namespacing, and fail-closed 1Password startup auth.
+- [Nine Months of Operating Hermes Agent](https://alekscp.com/hermes/index.md): How Aleks runs two Hermes Agent gateways on one Linux server with Docker Compose, Tailscale, Hindsight, Langfuse and 1Password.
 
 ## Services
 
