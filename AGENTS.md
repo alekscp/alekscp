@@ -145,29 +145,29 @@ if (yearEl) {
 
 ## Design Guidelines
 
+Light "paper and ink" system, loosely inspired by technical/blueprint editorial design. All pages share the same tokens.
+
 ### Typography
-- Use Inter font family (Google Fonts import)
-- Hierarchy: h1 → h2 → body → muted text
-- Responsive font sizes with `clamp()`
-- Line-height: 1.65 for readability
+- Inter (400/500/600) for text, IBM Plex Mono (400/500) for labels, metadata, numbers, and code (one Google Fonts request)
+- Headings: weight 500, tight tracking (`-0.03em` to `-0.065em`), `text-wrap: balance`
+- Labels: mono, ~0.72rem, uppercase, `letter-spacing: 0.1em`
+- Responsive font sizes with `clamp()`; body line-height 1.65-1.7; text measure ~56-68ch
 
 ### Colors
-- Dark theme: background `#0f172a` to `#1e293b` gradient
-- Accent: blue (`#3b82f6`) with hover state (`#60a5fa`)
-- Muted text: `#94a3b8`
-- High contrast for accessibility (WCAG AA compliant)
+- Paper `#f6f5f0`, ink `#252821`, muted `#5c6055`, subtle `#6c7065`
+- Hairlines `#d7d9cf` / `#bfc3b6`; one accent: sage `#4c5f3f` (soft `#e6ece1`)
+- No gradients, glass, or shadows; keep text at WCAG AA (4.5:1) or better
 
 ### Layout
-- Max-width: 920px container
-- Grid-based hero section (1.2:1 ratio on desktop)
-- Card-based content with subtle hover effects
-- Sticky navigation with backdrop blur
+- Single column, 44rem (home) to 58rem (long-form) max width
+- Top strip and footer separated by a 1px ink rule; sections by 1px hairlines; dotted rules inside lists and cards
+- Metadata as a `<dl>` row (label above value), like a spec sheet
 
 ### Components
-- Cards: semi-transparent background, subtle border, hover lift
-- Buttons: primary (blue) and secondary (border) variants
-- Tags: pill-shaped, uppercase, small text
-- Contact links: large clickable cards with icons
+- Cards: card background, 1px hairline border, 3px radius, no hover lift
+- Index rows: number, title, mono meta, arrow (homepage)
+- Buttons: mono uppercase; primary filled sage, secondary 1px ink border
+- Code blocks: dark `#1f221c`, `overflow-x: auto`, `tabindex="0"`
 
 ## Responsive Design
 

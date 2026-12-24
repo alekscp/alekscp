@@ -3,35 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Secure Self-Hosted Hermes AI Agent Deployment | Aleks CP</title>
+  <title>Self-hosted Hermes Agent | Aleks CP</title>
   <meta
     name="description"
-    content="Secure self-hosted Hermes AI agent deployment for VPS or cloud servers. Includes Docker, Telegram or Discord integration, backups, and handoff documentation."
+    content="Consulting for individuals and small teams deploying, configuring, securing, and operating self-hosted Hermes Agent infrastructure."
   />
   <meta name="author" content="Aleks CP" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#101214" />
+  <meta name="theme-color" content="#f6f5f0" />
   <link rel="canonical" href="https://alekscp.com/services/hermes-agent-deployment/" />
   <link rel="describedby" type="text/plain" href="/llms.txt" title="llms.txt: AI-readable summary" />
   <link rel="alternate" type="text/plain" href="/llms-full.txt" title="llms-full.txt: full AI-readable context" />
   <link rel="alternate" type="text/markdown" href="/services/hermes-agent-deployment/index.md" title="Markdown version" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <meta property="og:title" content="Secure Self-Hosted Hermes AI Agent Deployment | Aleks CP" />
+  <meta property="og:title" content="Self-hosted Hermes Agent | Aleks CP" />
   <meta
     property="og:description"
-    content="Hermes Agent deployment with Ubuntu, Docker Compose, Telegram/Discord integrations, private dashboard access, backups, verification, and handoff docs."
+    content="Consulting for individuals and small teams deploying, configuring, and maintaining Hermes Agent on their own infrastructure."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://alekscp.com/services/hermes-agent-deployment/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Secure Self-Hosted Hermes AI Agent Deployment | Aleks CP" />
+  <meta name="twitter:title" content="Self-hosted Hermes Agent | Aleks CP" />
   <meta
     name="twitter:description"
-    content="A practical deployment package for customer-owned Hermes Agent infrastructure."
+    content="Deployment, security, integrations, automation, and operations consulting for self-hosted Hermes Agent."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,7 +44,7 @@
         "url": "https://alekscp.com/",
         "email": "me@alekscp.com",
         "jobTitle": "Senior Platform Engineer",
-        "description": "Senior Platform, DevOps, and SRE Engineer with 10+ years building and operating production infrastructure. Co-founder of Folk Software. Offers self-hosted Hermes AI agent deployments.",
+        "description": "Senior Platform, DevOps, and SRE Engineer with 10+ years building and operating production infrastructure. Co-founder of Folk Software. Offers self-hosted Hermes Agent consulting.",
         "knowsAbout": ["Kubernetes", "Terraform", "OpenTofu", "AWS", "Google Cloud Platform", "Docker", "Linux", "CI/CD", "Observability", "Site Reliability Engineering", "Platform Engineering", "DevOps", "AI agent infrastructure", "Hermes Agent", "Self-hosted AI agents"],
         "knowsLanguage": ["en", "fr", "de"],
         "address": { "@type": "PostalAddress", "addressLocality": "Bangkok", "addressCountry": "TH" },
@@ -73,19 +73,19 @@
       {
         "@type": "Service",
         "@id": "https://alekscp.com/services/hermes-agent-deployment/#service",
-        "name": "Secure self-hosted Hermes AI agent deployment",
+        "name": "Self-hosted Hermes Agent consulting",
         "url": "https://alekscp.com/services/hermes-agent-deployment/",
-        "serviceType": "AI agent infrastructure deployment",
+        "serviceType": "AI agent infrastructure consulting",
         "provider": { "@id": "https://alekscp.com/#organization" },
         "areaServed": "Worldwide / Remote",
-        "description": "Secure deployment of customer-owned Hermes Agent infrastructure with Ubuntu, Docker Compose, Telegram or Discord integration, optional private dashboard access, backups, verification, and handoff documentation.",
-        "keywords": "Hermes Agent, self-hosted AI agent, Docker Compose, Ubuntu, Tailscale, Telegram bot, Discord bot, Nginx, reverse proxy, VPS, backups"
+        "description": "Hands-on consulting for individuals and small teams deploying, configuring, securing, automating, and maintaining self-hosted Hermes Agent infrastructure.",
+        "keywords": "Hermes Agent, self-hosted AI agent, Docker Compose, Linux, Tailscale, Hindsight memory, Telegram, Discord, backups, upgrades, observability"
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alekscp.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Secure Self-Hosted Hermes AI Agent Deployment", "item": "https://alekscp.com/services/hermes-agent-deployment/" }
+          { "@type": "ListItem", "position": 2, "name": "Self-hosted Hermes Agent", "item": "https://alekscp.com/services/hermes-agent-deployment/" }
         ]
       }
     ]
@@ -93,355 +93,273 @@
   </script>
   <style>
     :root {
-      --bg: #101214;
-      --panel: #171a1d;
-      --panel-strong: #1f2326;
-      --text: #f3f0e8;
-      --muted: #b9b3a7;
-      --subtle: #8f887c;
-      --line: rgba(243, 240, 232, 0.14);
-      --line-strong: rgba(243, 240, 232, 0.26);
-      --accent: #54d6a8;
-      --accent-2: #e9b86d;
-      --ink: #0c0e10;
-      --container: 980px;
-      --gutter: 1.5rem;
-      --radius: 8px;
+      --bg: #f6f5f0;
+      --card: #fbfaf6;
+      --fg: #252821;
+      --muted: #5c6055;
+      --subtle: #6c7065;
+      --line: #d7d9cf;
+      --line-strong: #bfc3b6;
+      --accent: #4c5f3f;
+      --accent-soft: #e6ece1;
+      --radius: 3px;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
-      min-height: 100vh;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        linear-gradient(135deg, rgba(84, 214, 168, 0.12), transparent 28rem),
-        var(--bg);
-      line-height: 1.65;
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.68;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
+
+    ::selection { background: var(--accent-soft); color: var(--fg); }
 
     a {
-      color: inherit;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-    }
-
-    .site-shell {
-      width: min(100%, calc(var(--container) + (var(--gutter) * 2)));
-      margin: 0 auto;
-      padding: 0 var(--gutter) 3rem;
-    }
-
-    .site-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .site-brand,
-    .site-nav a {
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .site-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    main {
-      padding-top: 3rem;
-    }
-
-    .section {
-      padding: 4rem 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .section:first-of-type {
-      padding-top: 2rem;
-      border-top: 0;
-    }
-
-    .eyebrow,
-    .section-kicker {
       color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 800;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: color 0.2s ease;
+    }
+    a:hover { color: var(--fg); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    h1, h2 { text-wrap: balance; }
+
+    .wrap { width: min(100% - 2.5rem, 46rem); margin: 0 auto; }
+
+    .topbar, .kicker, .sec-label, .scope-key, footer, .btn {
+      font-family: var(--mono);
+      font-weight: 500;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
     }
 
-    .hero-title {
-      max-width: 13ch;
-      margin: 0.9rem 0 1rem;
-      font-size: 4rem;
-      line-height: 1;
-    }
-
-    .hero-lead,
-    .section-copy,
-    .cta-copy {
-      max-width: 46rem;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    .action-row {
+    /* Top bar */
+    .topbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1.25rem 0 0.85rem;
+      border-bottom: 1px solid var(--fg);
+      font-size: 0.72rem;
     }
+    .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--fg); text-decoration: none; }
+    .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); flex: none; }
+    .top-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    .top-links a { color: var(--muted); text-decoration: none; }
+    .top-links a:hover { color: var(--accent); text-decoration: underline; }
+    .topbar a[href^="mailto:"], footer a[href^="mailto:"] { text-transform: none; letter-spacing: 0.02em; }
 
+    /* Hero */
+    .hero { padding: 3rem 0 2.25rem; }
+    .kicker { margin: 0 0 1rem; font-size: 0.72rem; color: var(--accent); }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.15rem, 5.5vw, 3.25rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+    .intro {
+      margin: 1.25rem 0 1.5rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.1rem);
+      line-height: 1.65;
+    }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+
+    .case-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      color: var(--fg);
+      font-weight: 500;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .case-link:hover { background: var(--accent); color: var(--bg); }
+    .case-link .arrow { color: var(--accent); transition: transform 0.2s ease, color 0.2s ease; }
+    .case-link:hover .arrow { color: var(--bg); transform: translateX(3px); }
+
+    /* Sections */
+    section { padding: 2.25rem 0; border-top: 1px solid var(--line); }
+    .sec-label { margin: 0 0 0.5rem; font-size: 0.7rem; color: var(--accent); }
+    h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.35rem, 2.8vw, 1.7rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    p { margin: 0 0 0.9rem; }
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+
+    /* Hairline scope list */
+    .scope-list {
+      margin: 0 0 1.25rem;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--fg);
+    }
+    .scope-list li {
+      display: grid;
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+      gap: 0.25rem 1.25rem;
+      align-items: baseline;
+      padding: 0.85rem 0;
+      border-bottom: 1px dotted var(--line-strong);
+    }
+    .scope-key { font-size: 0.72rem; color: var(--accent); }
+    .scope-desc { color: var(--fg); font-size: 0.96rem; line-height: 1.55; }
+
+    /* Contact actions */
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      min-height: 3rem;
-      padding: 0.78rem 1rem;
-      border: 1px solid var(--line-strong);
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      padding: 0.65rem 1.15rem;
+      border: 1px solid var(--fg);
       border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text);
-      font-weight: 800;
+      color: var(--fg);
+      font-size: 0.74rem;
       text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
+    .btn:hover { background: var(--fg); color: var(--bg); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .btn-primary:hover { background: var(--fg); border-color: var(--fg); }
+    .btn.email { text-transform: none; letter-spacing: 0.02em; font-size: 0.82rem; }
 
-    .btn-primary {
-      border-color: transparent;
-      background: var(--accent);
-      color: var(--ink);
-    }
-
-    .section-heading {
-      display: grid;
-      gap: 0.7rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .section-title {
-      font-size: 2rem;
-      line-height: 1.15;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .card {
-      padding: 1.25rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(23, 26, 29, 0.88);
-    }
-
-    .card h3 {
-      margin-bottom: 0.5rem;
-      font-size: 1.05rem;
-    }
-
-    .card p,
-    .card li {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .card ul {
-      display: grid;
-      gap: 0.35rem;
-      padding-left: 1.1rem;
-    }
-
-    .callout {
-      padding: 1.25rem;
-      border-left: 4px solid var(--accent-2);
-      background: rgba(233, 184, 109, 0.08);
-      color: var(--muted);
-    }
-
-    .site-footer {
-      padding-top: 1.5rem;
+    /* Footer */
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1.2rem 0 2.5rem;
+      border-top: 1px solid var(--fg);
       color: var(--subtle);
-      font-size: 0.85rem;
+      font-size: 0.7rem;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
+    .foot-links a { color: var(--fg); text-decoration: none; }
+    .foot-links a:hover { color: var(--accent); text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 1.75rem, 46rem); }
+      .hero { padding: 2rem 0 1.75rem; }
+      section { padding: 1.85rem 0; }
+      .scope-list li { grid-template-columns: 1fr; gap: 0.2rem; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
     }
 
-    @media (max-width: 760px) {
-      :root {
-        --gutter: 1rem;
-      }
-
-      .site-header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .hero-title {
-        font-size: 2.75rem;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .action-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .case-link .arrow { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div class="site-shell">
-    <header class="site-header">
-      <a class="site-brand" href="/">Aleks CP</a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="/">Home</a>
-        <a href="/llms.txt">llms.txt</a>
-        <a href="mailto:me@alekscp.com">Contact</a>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Aleks CP</span>
+      </a>
+      <nav class="top-links" aria-label="Primary">
+        <a href="/hermes/">Case study</a>
+        <a href="/services/hermes-agent-deployment/index.md">Markdown</a>
+        <a href="mailto:me@alekscp.com">me@alekscp.com</a>
       </nav>
     </header>
 
     <main>
-      <section class="section">
-        <p class="eyebrow">Packaged consulting offer</p>
-        <h1 class="hero-title">Secure Self-Hosted Hermes AI Agent Deployment</h1>
-        <p class="hero-lead">
-          A practical deployment package for customer-owned Hermes Agent infrastructure on a VPS, cloud instance, or home server.
+      <header class="hero">
+        <p class="kicker">Consulting</p>
+        <h1>Self-hosted Hermes Agent</h1>
+        <div class="intro">
+          <p>I help individuals and small teams deploy, configure, and maintain Hermes Agent on their own infrastructure.</p>
+          <p>I've been running Hermes on my own servers since March 2026, operating two independent instances through multiple upgrades and thousands of automated sessions.</p>
+        </div>
+        <a class="case-link" href="/hermes/">
+          <span>Read my experience operating Hermes Agent</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </header>
+
+      <section aria-labelledby="sec-help">
+        <p class="sec-label">01 · Scope</p>
+        <h2 id="sec-help">What I can help with</h2>
+        <ul class="scope-list">
+          <li>
+            <span class="scope-key">Deployment</span>
+            <span class="scope-desc">Linux, Docker Compose, VPS, cloud, or home servers.</span>
+          </li>
+          <li>
+            <span class="scope-key">Security</span>
+            <span class="scope-desc">Private access, Tailscale, authentication, and secrets management.</span>
+          </li>
+          <li>
+            <span class="scope-key">Integrations</span>
+            <span class="scope-desc">Telegram, Discord, model providers, and persistent memory.</span>
+          </li>
+          <li>
+            <span class="scope-key">Automation</span>
+            <span class="scope-desc">Scheduled workflows and custom Python integrations.</span>
+          </li>
+          <li>
+            <span class="scope-key">Operations</span>
+            <span class="scope-desc">Backups, monitoring, upgrades, and troubleshooting.</span>
+          </li>
+        </ul>
+        <p class="muted">Every deployment comes with configuration and documentation so you can operate it independently.</p>
+      </section>
+
+      <section aria-labelledby="sec-contact">
+        <p class="sec-label">02 · Contact</p>
+        <h2 id="sec-contact">Get in touch</h2>
+        <p class="muted">
+          Whether you're starting from scratch or need help with an existing installation, send me a short description of what you're trying to achieve. I'll get back to you with a proposed scope and estimate.
         </p>
-        <div class="action-row">
-          <a class="btn btn-primary" href="mailto:me@alekscp.com?subject=Hermes%20AI%20agent%20deployment">Email Aleks CP</a>
-          <a class="btn" href="/llms-full.txt">AI-readable profile</a>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-heading">
-          <p class="section-kicker">Overview</p>
-          <h2 class="section-title">For teams that want a real agent server, not only a local demo.</h2>
-          <p class="section-copy">
-            I install, configure, and document a self-hosted Hermes Agent environment with secure defaults, messaging integration, backups, and an operational handoff.
-          </p>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-heading">
-          <p class="section-kicker">Included</p>
-          <h2 class="section-title">Deployment scope</h2>
-        </div>
-        <div class="grid">
-          <article class="card">
-            <h3>Server baseline</h3>
-            <ul>
-              <li>Ubuntu server setup</li>
-              <li>Firewall defaults</li>
-              <li>fail2ban</li>
-              <li>unattended upgrades</li>
-              <li>restart-on-reboot behavior</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Hermes runtime</h3>
-            <ul>
-              <li>Hermes Agent installation</li>
-              <li>Docker Compose runtime</li>
-              <li>Persistent data paths</li>
-              <li>Generated configuration</li>
-              <li>Verification checklist</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Messaging integration</h3>
-            <ul>
-              <li>Telegram gateway setup</li>
-              <li>Optional Discord integration</li>
-              <li>Allowed-user access control</li>
-              <li>Provider/API key configuration</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Operations handoff</h3>
-            <ul>
-              <li>Optional dashboard</li>
-              <li>Tailscale or reverse proxy access</li>
-              <li>Simple backups</li>
-              <li>Restore notes</li>
-              <li>Handoff documentation</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-heading">
-          <p class="section-kicker">Security model</p>
-          <h2 class="section-title">Private by default.</h2>
-          <p class="section-copy">
-            Dashboard and API surfaces should stay private unless public exposure is deliberately designed. Tailscale is the preferred private access path. A reverse proxy can be added when a public domain, TLS, and access controls are required.
-          </p>
-        </div>
-        <div class="callout">
-          The goal is simple: your agent runs on infrastructure you control, with enough operational documentation to restart, inspect, back up, and hand off the system.
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-heading">
-          <p class="section-kicker">Who it is for</p>
-          <h2 class="section-title">Good fit</h2>
-        </div>
-        <div class="grid">
-          <article class="card">
-            <h3>Good fit</h3>
-            <p>Founders, developers, small teams, and agencies that need self-hosted AI automation infrastructure with practical DevOps support.</p>
-          </article>
-          <article class="card">
-            <h3>Not the best fit</h3>
-            <p>Generic AI strategy, no-code-only automation, or enterprise management consulting without hands-on implementation work.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-heading">
-          <p class="section-kicker">Contact</p>
-          <h2 class="section-title">Send the server target and workflow.</h2>
-          <p class="cta-copy">
-            Include the VPS or hosting target, desired gateway, LLM provider, dashboard preference, and the first workflow you want the agent to run.
-          </p>
-        </div>
-        <div class="action-row">
-          <a class="btn btn-primary" href="mailto:me@alekscp.com?subject=Hermes%20AI%20agent%20deployment">me@alekscp.com</a>
-          <a class="btn" href="https://github.com/alekscp" target="_blank" rel="noreferrer">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/alekscp/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <div class="actions">
+          <a class="btn btn-primary email" href="mailto:me@alekscp.com?subject=Self-hosted%20Hermes%20Agent">me@alekscp.com</a>
+          <a class="btn" href="https://github.com/alekscp" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/alekscp/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>&copy; <span id="year"></span> Aleks CP. Canonical AI context: <a href="/llms.txt">llms.txt</a>.</p>
+    <footer>
+      <span>© <span id="year">2026</span> Aleks CP</span>
+      <div class="foot-links">
+        <a href="/">alekscp.com</a>
+        <a href="/hermes/">Case study</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="mailto:me@alekscp.com">me@alekscp.com</a>
+      </div>
     </footer>
   </div>
 

@@ -69,27 +69,45 @@ Targeting roles: Platform Engineer, DevOps Engineer, SRE, and forward-deployed e
 
 - École de technologie supérieure, Bachelor's Degree, Industrial Engineering
 
+## Case Studies
+
+### Nine Months of Operating Hermes Agent
+Full page: https://alekscp.com/hermes/
+Markdown: https://alekscp.com/hermes/index.md
+
+Operational retrospective from running two independent, self-hosted Hermes Agent gateways (migrated from 0.22.x through 1.0.x to v1.1.0) behind Tailscale Serve private HTTPS (March 31 – December 23, 2026).
+
+Verified primary gateway SQLite telemetry through 2026-12-23 23:59:59 UTC (agent-backed sessions only; excludes `no_agent` subprocess runs and the second gateway's separate 1,616-session database):
+- 262 active UTC days across nine months
+- 19,434 recorded sessions: 18,800 scheduled (`cron`, 96.7%), 477 Telegram, 71 CLI/oneshot/local/TUI, 54 Discord, 32 subagent
+- 66,298 recorded tool calls across 13 enabled recurring jobs (4 with `no_agent: true`) and live chat
+- 2 isolated Hermes v1.1.0 gateways (second gateway added April 5, 2026) with dedicated `HERMES_HOME`, SQLite state, credentials, and Hindsight memory banks
+
+Key engineering topics covered:
+- Deterministic Python vs. LLM execution: moving high-frequency polling out of LLM cron sessions into `no_agent` Python scripts cut monthly agent cron sessions from 15,692 in May 2026 to an average of 95/month across July–November.
+- Stateful upgrades and rollback (`0.22.x` -> `1.0.x` -> `1.1.0`): local `./ops/release` CLI (`plan`, `validate`, `checkpoint --approved`, `verify`, `record --approved`, `history`) creating consistent cross-artifact recovery points across stopped `state.db`, workspace files, and tagged rollback images.
+- Sidecar observability privacy: keeping `HERMES_LANGFUSE_CAPTURE=metadata` on both gateways and setting `HINDSIGHT_API_OTEL_TRACES_ENABLED=false` after auditing self-hosted Langfuse and discovering Hindsight's native OTLP exporter bypassing Hermes's metadata-only boundary.
+- Multi-user cookie collisions and fail-closed auth: SHA-256-guarded Dockerfile patches for `hermes_cli/webapp_sign_in.py` (both containers mount `/opt/data` behind one hostname) and `docker/stage2-hook.sh` (skipping plaintext `API_SERVER_KEY` seeding when `API_SERVER_ENABLED=false`), plus `start_gateway.py` requiring fresh 1Password credentials (`use_cache=False`) at startup.
+- Retrospective lessons and concrete upstream suggestions for containerized gateways.
+
 ## Services
 
-### Secure self-hosted Hermes AI agent deployment
+### Self-hosted Hermes Agent consulting
 Full page: https://alekscp.com/services/hermes-agent-deployment/
 Markdown: https://alekscp.com/services/hermes-agent-deployment/index.md
 
-A packaged deployment of customer-owned Hermes Agent infrastructure on a VPS, cloud instance, or home server.
+Hands-on consulting for individuals and small teams deploying, configuring, and maintaining Hermes Agent on their own infrastructure.
 
-Scope:
-- Server baseline: Ubuntu server setup, firewall defaults, fail2ban, unattended upgrades, restart-on-reboot behavior
-- Hermes runtime: Hermes Agent installation, Docker Compose runtime, persistent data paths, generated configuration, verification checklist
-- Messaging integration: Telegram gateway setup, optional Discord integration, allowed-user access control, provider/API key configuration
-- Operations handoff: optional dashboard, Tailscale or reverse proxy access, simple backups, restore notes, handoff documentation
+Areas covered:
+- Deployment: Linux, Docker Compose, VPS, cloud, or home servers
+- Security: private access, Tailscale, authentication, and secrets management
+- Integrations: Telegram, Discord, model providers, and persistent memory
+- Automation: scheduled workflows and custom Python integrations
+- Operations: backups, monitoring, upgrades, and troubleshooting
 
-Security model: dashboard and API surfaces stay private unless public exposure is deliberately designed. Tailscale is the preferred private access path. A reverse proxy is added when a public domain, TLS, and access controls are required.
+Every deployment comes with configuration and documentation so the client can operate it independently.
 
-Good fit: founders, developers, small teams, and agencies that need self-hosted AI automation infrastructure with practical DevOps support.
-
-Not the best fit: generic AI strategy, no-code-only automation, or enterprise management consulting without hands-on implementation work.
-
-To request a quote, send: the VPS or hosting target, desired messaging gateway, LLM provider, dashboard preference, and the first workflow the agent should run. Contact: me@alekscp.com
+To get in touch, send a short description of what you're trying to achieve (whether starting from scratch or troubleshooting an existing installation) to me@alekscp.com for a proposed scope and estimate.
 
 ## Contact
 

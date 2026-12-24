@@ -1,52 +1,26 @@
-# Secure Self-Hosted Hermes AI Agent Deployment
+# Self-hosted Hermes Agent
 
-> A practical deployment package for customer-owned Hermes Agent infrastructure on a VPS, cloud instance, or home server. Provided by Aleks CP.
+> Consulting by Aleks CP for individuals and small teams deploying, configuring, and maintaining Hermes Agent on their own infrastructure.
 
-I install, configure, and document a self-hosted Hermes Agent environment with secure defaults, messaging integration, backups, and an operational handoff.
+I help individuals and small teams deploy, configure, and maintain Hermes Agent on their own infrastructure.
 
-## Deployment scope
+I've been running Hermes on my own servers since March 2026, operating two independent instances through multiple upgrades and thousands of automated sessions.
 
-### Server baseline
-- Ubuntu server setup
-- Firewall defaults
-- fail2ban
-- Unattended upgrades
-- Restart-on-reboot behavior
+- Field report: [Nine Months of Operating Hermes Agent](https://alekscp.com/hermes/index.md)
 
-### Hermes runtime
-- Hermes Agent installation
-- Docker Compose runtime
-- Persistent data paths
-- Generated configuration
-- Verification checklist
+## What I can help with
 
-### Messaging integration
-- Telegram gateway setup
-- Optional Discord integration
-- Allowed-user access control
-- Provider/API key configuration
+- **Deployment:** Linux, Docker Compose, VPS, cloud, or home servers.
+- **Security:** Private access, Tailscale, authentication, and secrets management.
+- **Integrations:** Telegram, Discord, model providers, and persistent memory.
+- **Automation:** Scheduled workflows and custom Python integrations.
+- **Operations:** Backups, monitoring, upgrades, and troubleshooting.
 
-### Operations handoff
-- Optional dashboard
-- Tailscale or reverse proxy access
-- Simple backups
-- Restore notes
-- Handoff documentation
+Every deployment comes with configuration and documentation so you can operate it independently.
 
-## Security model
+## Get in touch
 
-Dashboard and API surfaces stay private unless public exposure is deliberately designed. Tailscale is the preferred private access path. A reverse proxy is added when a public domain, TLS, and access controls are required.
-
-The goal: the agent runs on infrastructure you control, with enough operational documentation to restart, inspect, back up, and hand off the system.
-
-## Fit
-
-- Good fit: founders, developers, small teams, and agencies that need self-hosted AI automation infrastructure with practical DevOps support.
-- Not the best fit: generic AI strategy, no-code-only automation, or enterprise management consulting without hands-on implementation work.
-
-## Contact
-
-Send: the VPS or hosting target, desired messaging gateway, LLM provider, dashboard preference, and the first workflow the agent should run.
+Whether you're starting from scratch or need help with an existing installation, send me a short description of what you're trying to achieve. I'll get back to you with a proposed scope and estimate.
 
 - Email: me@alekscp.com
 - Provider: [Aleks CP](https://alekscp.com/)

@@ -6,9 +6,13 @@ Based in Bangkok, Thailand (UTC+7). Open to fully remote employment or B2B contr
 
 Core skills: Kubernetes, Terraform/OpenTofu, AWS, GCP, Linux, Docker, CI/CD, observability, production operations, AI agent infrastructure.
 
+## Case Studies
+
+- [Nine Months of Operating Hermes Agent](https://alekscp.com/hermes/index.md): Operational retrospective from running two independent self-hosted Hermes Agent gateways (now on v1.1.0): 262 active days, 19,434 primary agent sessions (96.7% scheduled), 66,298 tool calls, cutting monthly agent cron runs from 15,692 in May to ~95/month (July–November average) via deterministic `no_agent` Python scripts, cold-checkpoint upgrades, disabling sidecar Hindsight OTLP trace leaks, Docker cookie namespacing, and fail-closed 1Password startup auth.
+
 ## Services
 
-- [Secure self-hosted Hermes AI agent deployment](https://alekscp.com/services/hermes-agent-deployment/index.md): Ubuntu server setup, Docker Compose runtime, Telegram or Discord integration, private access via Tailscale or reverse proxy, backups, restore notes, and handoff documentation.
+- [Self-hosted Hermes Agent consulting](https://alekscp.com/services/hermes-agent-deployment/index.md): Consulting for individuals and small teams deploying, configuring, securing, automating, and maintaining Hermes Agent on their own infrastructure (Linux, Docker Compose, Tailscale, auth/secrets, Telegram/Discord, persistent memory, Python workflows, backups, upgrades, troubleshooting).
 
 ## Profile
 
