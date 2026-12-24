@@ -132,8 +132,10 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
     h1, h2 { text-wrap: balance; }
+    p { text-wrap: pretty; }
 
-    .wrap { width: min(100% - 2.5rem, 46rem); margin: 0 auto; }
+    /* Same container and top bar geometry as the homepage so view transitions don't jump */
+    .wrap { width: min(100% - 3rem, 44rem); margin: 0 auto; }
 
     .topbar, .kicker, .sec-label, .scope-key, footer, .btn {
       font-family: var(--mono);
@@ -149,9 +151,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem 1.5rem;
-      padding: 1.25rem 0 0.85rem;
+      padding: 1.5rem 0 0.9rem;
       border-bottom: 1px solid var(--fg);
       font-size: 0.72rem;
+      line-height: 1.4;
     }
     .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--fg); text-decoration: none; }
     .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); flex: none; }
@@ -178,24 +181,6 @@
     }
     .intro p { margin: 0 0 0.75rem; }
     .intro p:last-child { margin-bottom: 0; }
-
-    .case-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1rem;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      color: var(--fg);
-      font-weight: 500;
-      font-size: 0.94rem;
-      text-decoration: none;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-    .case-link:hover { background: var(--accent); color: var(--bg); }
-    .case-link .arrow { color: var(--accent); transition: transform 0.2s ease, color 0.2s ease; }
-    .case-link:hover .arrow { color: var(--bg); transform: translateX(3px); }
 
     /* Sections */
     section { padding: 2.25rem 0; border-top: 1px solid var(--line); }
@@ -245,6 +230,8 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
     .btn:hover { background: var(--fg); color: var(--bg); }
+    .btn .arrow { transition: transform 0.2s ease; }
+    .btn:hover .arrow { transform: translateX(3px); }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
     .btn-primary:hover { background: var(--fg); border-color: var(--fg); }
     .btn.email { text-transform: none; letter-spacing: 0.02em; font-size: 0.82rem; }
@@ -265,8 +252,11 @@
     .foot-links a { color: var(--fg); text-decoration: none; }
     .foot-links a:hover { color: var(--accent); text-decoration: underline; }
 
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 2.5rem, 44rem); }
+    }
+
     @media (max-width: 600px) {
-      .wrap { width: min(100% - 1.75rem, 46rem); }
       .hero { padding: 2rem 0 1.75rem; }
       section { padding: 1.85rem 0; }
       .scope-list li { grid-template-columns: 1fr; gap: 0.2rem; }
@@ -278,7 +268,7 @@
       @view-transition { navigation: auto; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .case-link .arrow { transition: none; }
+      .btn .arrow { transition: none; }
     }
   </style>
 </head>
@@ -304,10 +294,10 @@
           <p>I help individuals and small teams deploy, configure, and maintain Hermes Agent on their own infrastructure.</p>
           <p>I've been running Hermes on my own servers since March 2026, operating two independent instances through multiple upgrades and thousands of automated sessions.</p>
         </div>
-        <a class="case-link" href="/hermes/">
-          <span>Read my experience operating Hermes Agent</span>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:me@alekscp.com?subject=Self-hosted%20Hermes%20Agent">Email me</a>
+          <a class="btn" href="/hermes/">Read the case study <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
       </header>
 
       <section aria-labelledby="sec-help">
